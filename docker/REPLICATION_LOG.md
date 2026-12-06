@@ -71,7 +71,8 @@ The demo takes about 40 s per bag.
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/RAL/2025/repos/heshanchuan__STEB-Planner
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/heshanchuan__STEB-Planner.git
+cd heshanchuan__STEB-Planner
 docker build --progress=plain -t osrr/heshanchuan__steb-planner:demo .
 docker run --rm --name osrr_steb -e ROS_DOMAIN_ID=186 osrr/heshanchuan__steb-planner:demo
 docker run --rm --name osrr_steb -e ROS_DOMAIN_ID=186 -e BAG=rosbag2_2024_05_03-16_34_11 osrr/heshanchuan__steb-planner:demo
