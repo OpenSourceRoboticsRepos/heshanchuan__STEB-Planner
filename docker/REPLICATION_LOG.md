@@ -10,17 +10,17 @@ ros: ROS 2 Galactic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/steb_headless.launch.xml, docker/traj_monitor.py
 base_image: ros:galactic
-gpu_required: no
+gpu_required: "no"
 data: bundled (two rosbag2 recordings in rosbags/, 29 MB + 67 MB)
 demo: steb_planner_test node (headless) replans on each Autoware Path from the bundled rosbag played with --clock; monitor counts output Trajectory messages and planning time
 run_command: docker build --progress=plain -t osrr/heshanchuan__steb-planner:demo . && docker run --rm --name osrr_steb -e ROS_DOMAIN_ID=186 osrr/heshanchuan__steb-planner:demo
 result: success
-result_detail: bag 2025_02_25: 192/192 STEB optimisations succeeded, 192 non-empty trajectories (47 pts, ~40 m), mean 33.3 ms; bag 2024_05_03: 304/304, mean 34.4 ms (CPU, load ~4-12)
-fixes: EOL Galactic: use ros:galactic image whose apt already points at snapshots.ros.org/galactic/final; rosdep update --include-eol-distros; headless launch without RViz; demo shell must use SIGTERM + spin_once loop (background jobs ignore SIGINT)
+result_detail: "bag 2025_02_25: 192/192 STEB optimisations succeeded, 192 non-empty trajectories (47 pts, ~40 m), mean 33.3 ms; bag 2024_05_03: 304/304, mean 34.4 ms (CPU, load ~4-12)"
+fixes: "EOL Galactic: use ros:galactic image whose apt already points at snapshots.ros.org/galactic/final; rosdep update --include-eol-distros; headless launch without RViz; demo shell must use SIGTERM + spin_once loop (background jobs ignore SIGINT)"
 image_size: 4.2 GB
 build_minutes: 7
 work_minutes: 30
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
